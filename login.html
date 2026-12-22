@@ -2,36 +2,249 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>เข้าสู่ระบบแอดมิน</title>
-  <link rel="stylesheet" href="admin.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เข้าสู่ระบบเจ้าหน้าที่ | ระบบราชการ</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, "Noto Sans Thai", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #102743, #24527a);
+  padding: 20px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 430px;
+  background: #fff;
+  padding: 42px 35px;
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+.logo {
+  text-align: center;
+  font-size: 55px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  text-align: center;
+  color: #153653;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #89929b;
+  margin-bottom: 32px;
+}
+
+label {
+  display: block;
+  margin: 17px 0 8px;
+  color: #263d54;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d8e0e9;
+  border-radius: 9px;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #cda34d;
+  box-shadow: 0 0 0 3px rgba(205,163,77,.15);
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 65px;
+}
+
+.show-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #173b60;
+  cursor: pointer;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 27px;
+  background: #d9ae50;
+  border: none;
+  border-radius: 9px;
+  color: #172e47;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.login-btn:hover {
+  background: #bd9138;
+  transform: translateY(-2px);
+}
+
+.message {
+  margin-top: 15px;
+  text-align: center;
+  color: #d33;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+.demo {
+  margin-top: 23px;
+  background: #fff7df;
+  color: #82652c;
+  padding: 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 25px;
+  color: #173b60;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+@media(max-width: 480px) {
+  .login-box {
+    padding: 30px 22px;
+  }
+}
+</style>
 </head>
-<body class="login-page" data-page="login">
 
-  <div class="login-box">
-    <div class="login-icon">🏛️</div>
-    <h1>ระบบผู้ดูแลเว็บไซต์</h1>
-    <p>Government Administration</p>
+<body>
 
-    <form onsubmit="loginAdmin(event)">
-      <label>ชื่อผู้ใช้งาน</label>
-      <input id="username" type="text" placeholder="กรอกชื่อผู้ใช้งาน" required>
+<div class="login-box">
 
-      <label>รหัสผ่าน</label>
-      <input id="password" type="password" placeholder="กรอกรหัสผ่าน" required>
+  <div class="logo">🏛️</div>
 
-      <button type="submit">เข้าสู่ระบบ</button>
-      <p id="loginMessage" style="color:#c83f4d"></p>
-    </form>
+  <h1>ระบบผู้ดูแลเว็บไซต์</h1>
 
-    <div class="notice">
-      บัญชีทดลอง<br>
-      Username: admin<br>
-      Password: admin123
+  <p class="subtitle">
+    Government Administration
+  </p>
+
+  <form id="loginForm">
+
+    <label for="username">ชื่อผู้ใช้งาน</label>
+    <input
+      type="text"
+      id="username"
+      placeholder="กรอกชื่อผู้ใช้งาน"
+      autocomplete="username"
+      required
+    >
+
+    <label for="password">รหัสผ่าน</label>
+
+    <div class="password-wrap">
+      <input
+        type="password"
+        id="password"
+        placeholder="กรอกรหัสผ่าน"
+        autocomplete="current-password"
+        required
+      >
+      <button
+        type="button"
+        class="show-password"
+        id="togglePassword"
+      >แสดง</button>
     </div>
+
+    <button type="submit" class="login-btn">
+      เข้าสู่ระบบ
+    </button>
+
+    <p class="message" id="message"></p>
+
+  </form>
+
+  <div class="demo">
+    <strong>บัญชีทดลอง</strong><br>
+    Username: admin<br>
+    Password: admin123
   </div>
 
-  <script src="admin.js"></script>
+  <a href="../index.html" class="back-link">
+    ← กลับหน้าเว็บไซต์หลัก
+  </a>
+
+</div>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+const username = document.getElementById("username");
+const password = document.getElementById("password");
+const message = document.getElementById("message");
+
+document.getElementById("togglePassword").addEventListener("click", function() {
+  const isPassword = password.type === "password";
+  password.type = isPassword ? "text" : "password";
+  this.textContent = isPassword ? "ซ่อน" : "แสดง";
+});
+
+loginForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const user = username.value.trim();
+  const pass = password.value;
+
+  if (user === "admin" && pass === "admin123") {
+
+    sessionStorage.setItem("adminLogin", "true");
+
+    message.style.color = "green";
+    message.textContent = "เข้าสู่ระบบสำเร็จ กำลังเปิดระบบ...";
+
+    setTimeout(function() {
+      window.location.href = "dashboard.html";
+    }, 500);
+
+  } else {
+
+    message.style.color = "red";
+    message.textContent = "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+
+  }
+});
+</script>
+
 </body>
 </html>
