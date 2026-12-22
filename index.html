@@ -3,224 +3,108 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ศูนย์บริการข้อมูลภาครัฐ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOV SERVICE | ศูนย์บริการข้อมูลภาครัฐ</title>
 <link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-
-<header>
-    <div class="topbar">
-        <span>🇹🇭 ศูนย์บริการข้อมูลภาครัฐออนไลน์</span>
-        <a href="admin.html">เข้าสู่ระบบเจ้าหน้าที่ 🔐</a>
-    </div>
-
-    <nav class="navbar">
-        <div class="brand">
-            <div class="logo">🏛️</div>
-            <div>
-                <h2>GOV SERVICE</h2>
-                <p>ศูนย์บริการข้อมูลภาครัฐ</p>
-            </div>
-        </div>
-
-        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-
-        <ul id="menu">
-            <li><a href="#home">หน้าแรก</a></li>
-            <li><a href="#services">บริการประชาชน</a></li>
-            <li><a href="#news">ข่าวประชาสัมพันธ์</a></li>
-            <li><a href="#forms">ยื่นคำร้อง</a></li>
-            <li><a href="#tracking">ติดตามคำร้อง</a></li>
-            <li><a href="#contact">ติดต่อเรา</a></li>
-        </ul>
-    </nav>
+<header class="header">
+  <a class="brand" href="#home"><span>🏛️</span><div><b>GOV SERVICE</b><small>ศูนย์บริการข้อมูลภาครัฐออนไลน์</small></div></a>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+  <nav id="nav">
+    <a href="#home">หน้าแรก</a>
+    <a href="#services">บริการประชาชน</a>
+    <a href="#news">ประชาสัมพันธ์</a>
+    <a href="#request">ยื่นคำร้อง</a>
+    <a href="#tracking">ติดตามคำร้อง</a>
+    <a href="#booking">จองคิว</a>
+    <a href="#contact">ติดต่อเรา</a>
+    <a class="login-link" href="login.html">🔐 เจ้าหน้าที่</a>
+  </nav><a href="public.html">👥 ดูข้อมูลสำหรับประชาชน</a>
 </header>
 
+<main>
 <section class="hero" id="home">
-    <div class="hero-content">
-        <span class="welcome">GOVERNMENT SERVICE PORTAL</span>
-        <h1>บริการภาครัฐ<br>เพื่อประชาชน</h1>
-        <p>มุ่งมั่นให้บริการด้วยความโปร่งใส รวดเร็ว และเป็นธรรม</p>
-        <a href="#services" class="main-btn">เข้าสู่บริการออนไลน์ →</a>
-    </div>
+  <div class="hero-content">
+    <span class="eyebrow">บริการภาครัฐยุคดิจิทัล</span>
+    <h1>บริการภาครัฐ<br><span>ง่าย สะดวก รวดเร็ว</span></h1>
+    <p>ศูนย์รวมข้อมูลข่าวสารและบริการประชาชนออนไลน์<br>เข้าถึงบริการได้ทุกที่ ทุกเวลา</p>
+    <a class="primary-btn" href="#services">สำรวจบริการของเรา →</a>
+  </div>
 </section>
 
-<section class="intro">
-    <h2>ยินดีต้อนรับสู่ศูนย์บริการภาครัฐ</h2>
-    <p>ศูนย์รวมข้อมูลข่าวสารและบริการออนไลน์สำหรับประชาชน</p>
+<section class="section" id="services">
+  <div class="section-heading"><span>OUR SERVICES</span><h2>บริการประชาชน</h2><p>เลือกบริการที่ต้องการได้จากรายการด้านล่าง</p></div>
+  <div class="service-grid">
+    <a href="#request" class="service-card"><i>📝</i><h3>ยื่นคำร้องออนไลน์</h3><p>ส่งคำร้องและรายละเอียดผ่านเว็บไซต์</p></a>
+    <a href="#tracking" class="service-card"><i>🔎</i><h3>ติดตามคำร้อง</h3><p>ตรวจสอบสถานะคำร้องของคุณ</p></a>
+    <a href="#booking" class="service-card"><i>📅</i><h3>จองคิวบริการ</h3><p>เลือกวันและเวลารับบริการ</p></a>
+    <a href="#news" class="service-card"><i>📢</i><h3>ข่าวประชาสัมพันธ์</h3><p>ติดตามข่าวสารและประกาศต่าง ๆ</p></a>
+  </div>
 </section>
 
-<section class="services section" id="services">
-    <div class="section-heading">
-        <span>OUR SERVICES</span>
-        <h2>บริการประชาชน</h2>
-        <p>เลือกบริการที่ต้องการได้ที่นี่</p>
-    </div>
-
-    <div class="service-grid">
-        <div class="service-card">
-            <div class="service-icon">📄</div>
-            <h3>ยื่นคำร้องออนไลน์</h3>
-            <p>ยื่นคำร้องผ่านระบบออนไลน์</p>
-            <a href="#forms">ใช้บริการ →</a>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">🔎</div>
-            <h3>ติดตามคำร้อง</h3>
-            <p>ตรวจสอบสถานะการดำเนินงาน</p>
-            <a href="#tracking">ตรวจสอบ →</a>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">📅</div>
-            <h3>จองคิวออนไลน์</h3>
-            <p>เลือกวันและเวลารับบริการ</p>
-            <a href="#booking">จองคิว →</a>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">📢</div>
-            <h3>ข่าวประชาสัมพันธ์</h3>
-            <p>ติดตามข่าวสารจากหน่วยงาน</p>
-            <a href="#news">อ่านข่าว →</a>
-        </div>
-    </div>
+<section class="section news-section" id="news">
+  <div class="section-heading"><span>NEWS & ANNOUNCEMENTS</span><h2>ข่าวประชาสัมพันธ์</h2><p>ข่าวสารและประกาศจากหน่วยงาน</p></div>
+  <div class="news-grid" id="newsGrid"></div>
 </section>
 
-<section class="news section" id="news">
-    <div class="section-heading">
-        <span>NEWS & ANNOUNCEMENTS</span>
-        <h2>ข่าวประชาสัมพันธ์</h2>
-    </div>
-
-    <div class="news-grid">
-        <article class="news-card">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800" alt="อาคารสำนักงาน">
-            <div class="news-info">
-                <small>ประชาสัมพันธ์</small>
-                <h3>เปิดให้บริการประชาชนผ่านระบบออนไลน์</h3>
-                <p>เพิ่มช่องทางการรับบริการให้สะดวกและรวดเร็ว</p>
-            </div>
-        </article>
-
-        <article class="news-card">
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800" alt="เอกสารสำนักงาน">
-            <div class="news-info">
-                <small>ข่าวสารทั่วไป</small>
-                <h3>ประกาศแนวทางการให้บริการประชาชน</h3>
-                <p>มุ่งเน้นความโปร่งใสและเป็นธรรม</p>
-            </div>
-        </article>
-
-        <article class="news-card">
-            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800" alt="สำนักงาน">
-            <div class="news-info">
-                <small>กิจกรรม</small>
-                <h3>พัฒนาการบริการภาครัฐสู่ยุคดิจิทัล</h3>
-                <p>เพิ่มประสิทธิภาพการให้บริการประชาชน</p>
-            </div>
-        </article>
-    </div>
+<section class="section form-section" id="request">
+  <div class="section-heading"><span>ONLINE REQUEST</span><h2>ยื่นคำร้องออนไลน์</h2><p>กรอกข้อมูลเพื่อส่งคำร้องถึงเจ้าหน้าที่</p></div>
+  <form id="requestForm" class="form-card">
+    <label>ชื่อ - นามสกุล</label><input id="fullname" required placeholder="กรอกชื่อและนามสกุล">
+    <label>เบอร์โทรศัพท์</label><input id="phone" required type="tel" placeholder="08XXXXXXXX">
+    <label>ประเภทคำร้อง</label>
+    <select id="requestType" required><option value="">-- เลือกประเภท --</option><option>ขอเอกสาร</option><option>แจ้งปัญหา</option><option>ร้องเรียน</option><option>ขอข้อมูลทั่วไป</option><option>อื่น ๆ</option></select>
+    <label>รายละเอียด</label><textarea id="details" required rows="4" placeholder="อธิบายรายละเอียดคำร้อง"></textarea>
+    <button class="primary-btn" type="submit">ส่งคำร้อง</button>
+    <p id="formMessage" class="message"></p>
+  </form>
 </section>
 
-<section class="forms section" id="forms">
-    <div class="section-heading">
-        <span>ONLINE APPLICATION</span>
-        <h2>ยื่นคำร้องออนไลน์</h2>
-        <p>กรอกข้อมูลเพื่อทดลองส่งคำร้อง</p>
-    </div>
-
-    <form id="requestForm" class="form-box">
-        <label>ชื่อ-นามสกุล</label>
-        <input id="fullname" required placeholder="กรอกชื่อ-นามสกุล">
-
-        <label>เบอร์โทรศัพท์</label>
-        <input id="phone" type="tel" maxlength="10"
-        required placeholder="กรอกเบอร์โทรศัพท์ 10 หลัก">
-
-        <label>ประเภทคำร้อง</label>
-        <select id="requestType" required>
-            <option value="">เลือกประเภทคำร้อง</option>
-            <option>ขอรับบริการทั่วไป</option>
-            <option>ขอเอกสารรับรอง</option>
-            <option>แจ้งปัญหาหรือร้องเรียน</option>
-            <option>ขอข้อมูลข่าวสาร</option>
-        </select>
-
-        <label>รายละเอียดคำร้อง</label>
-        <textarea id="details" rows="5" required
-        placeholder="กรอกรายละเอียดคำร้อง"></textarea>
-
-        <button class="submit-btn" type="submit">ส่งคำร้องออนไลน์</button>
-        <div id="formMessage"></div>
-    </form>
+<section class="section" id="tracking">
+  <div class="section-heading"><span>TRACK YOUR REQUEST</span><h2>ติดตามสถานะคำร้อง</h2><p>กรอกรหัสคำร้องที่ได้รับหลังจากส่งคำร้อง</p></div>
+  <form id="trackingForm" class="form-card">
+    <label>รหัสคำร้อง</label><input id="trackId" required placeholder="เช่น GOV12345678">
+    <button class="primary-btn" type="submit">ตรวจสอบสถานะ</button>
+    <div id="trackResult" class="message"></div>
+  </form>
 </section>
 
-<section class="tracking section" id="tracking">
-    <div class="section-heading">
-        <span>TRACK YOUR REQUEST</span>
-        <h2>ติดตามสถานะคำร้อง</h2>
-    </div>
-
-    <div class="track-box">
-        <input id="trackId" placeholder="กรอกหมายเลขคำร้อง">
-        <button onclick="trackRequest()">ตรวจสอบสถานะ</button>
-        <div id="trackResult"></div>
-    </div>
+<section class="section form-section" id="booking">
+  <div class="section-heading"><span>ONLINE BOOKING</span><h2>จองคิวรับบริการ</h2><p>เลือกวันและเวลาที่สะดวก</p></div>
+  <form id="bookingForm" class="form-card">
+    <label>ชื่อ - นามสกุล</label><input id="bookingName" required>
+    <label>เบอร์โทรศัพท์</label><input id="bookingPhone" required type="tel">
+    <label>วันที่ต้องการเข้ารับบริการ</label><input id="bookingDate" required type="date">
+    <label>เวลา</label><select id="bookingTime" required><option value="">เลือกเวลา</option><option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option></select>
+    <button class="primary-btn" type="submit">ยืนยันการจองคิว</button>
+    <p id="bookingMessage" class="message"></p>
+  </form>
 </section>
 
-<section class="booking section" id="booking">
-    <div class="section-heading">
-        <span>ONLINE BOOKING</span>
-        <h2>จองคิวเข้ารับบริการ</h2>
-    </div>
-
-    <form id="bookingForm" class="form-box">
-        <label>ชื่อผู้จอง</label>
-        <input id="bookingName" required placeholder="ชื่อ-นามสกุล">
-
-        <label>เลือกวันที่</label>
-        <input id="bookingDate" type="date" required>
-
-        <label>เลือกเวลา</label>
-        <select id="bookingTime" required>
-            <option value="">เลือกเวลา</option>
-            <option>09:00 น.</option>
-            <option>10:00 น.</option>
-            <option>11:00 น.</option>
-            <option>13:00 น.</option>
-            <option>14:00 น.</option>
-            <option>15:00 น.</option>
-        </select>
-
-        <button type="submit" class="submit-btn">ยืนยันการจองคิว</button>
-        <div id="bookingMessage"></div>
-    </form>
+<section class="contact-section" id="contact">
+  <div class="section-heading"><span>CONTACT US</span><h2>ติดต่อเรา</h2></div>
+  <div class="contact-grid">
+    <div>📍<h3>ที่อยู่</h3><p>ศูนย์บริการข้อมูลภาครัฐออนไลน์</p></div>
+    <div>☎️<h3>โทรศัพท์</h3><p>02-000-0000</p></div>
+    <div>✉️<h3>อีเมล</h3><p>contact@govservice.example</p></div>
+  </div>
 </section>
+</main>
 
-<section class="contact section" id="contact">
-    <div class="section-heading">
-        <span>CONTACT US</span>
-        <h2>ติดต่อหน่วยงาน</h2>
-    </div>
+<footer>© 2026 GOV SERVICE | ศูนย์บริการข้อมูลภาครัฐออนไลน์</footer>
 
-    <div class="contact-grid">
-        <div>📍<h3>ที่ตั้งสำนักงาน</h3><p>ประเทศไทย</p></div>
-        <div>☎️<h3>โทรศัพท์</h3><p>02-000-0000 (ตัวอย่าง)</p></div>
-        <div>✉️<h3>อีเมล</h3><p>service@example.com (ตัวอย่าง)</p></div>
-    </div>
-</section>
-
-<footer>
-    <h2>🏛️ GOV SERVICE</h2>
-    <p>ศูนย์บริการข้อมูลภาครัฐออนไลน์</p>
-    <p>© 2026 Government Service Demo</p>
-    <small>เว็บไซต์ตัวอย่างเพื่อการศึกษา ไม่ใช่เว็บไซต์ราชการอย่างเป็นทางการ</small>
-</footer>
-
+<div class="modal" id="newsModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeModal">×</button>
+    <img id="modalImage" alt="ภาพข่าว">
+    <span id="modalCategory"></span>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDescription"></p>
+    <small id="modalDate"></small>
+    <button class="primary-btn" id="modalCloseButton">ปิดหน้าต่าง</button>
+  </div>
+</div>
 <script src="script.js"></script>
 </body>
 </html>

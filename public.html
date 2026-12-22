@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บริการประชาชน | GOV SERVICE</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.public-wrap{max-width:1100px;margin:40px auto;padding:20px}
+.public-title{text-align:center;margin-bottom:30px;color:#123c70}
+.public-box{background:white;border-radius:12px;padding:22px;margin:20px 0;box-shadow:0 4px 20px #102b4b12}
+.public-box h2{color:#123c70;margin-bottom:15px}
+.public-item{padding:14px;border-bottom:1px solid #eee}
+.public-item:last-child{border:0}
+.public-item small{color:#8a96a5}
+.public-item p{margin-top:5px}
+.public-status{display:inline-block;background:#eaf3ff;color:#14528c;padding:4px 10px;border-radius:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="index.html">🏛️ <div><b>GOV SERVICE</b><small>ศูนย์บริการข้อมูลภาครัฐ</small></div></a>
+  <nav>
+    <a href="index.html">หน้าแรก</a>
+    <a href="public.html">บริการประชาชน</a>
+    <a href="login.html">เจ้าหน้าที่</a>
+  </nav>
+</header>
+
+<main class="public-wrap">
+  <div class="public-title">
+    <h1>ศูนย์ข้อมูลบริการประชาชน</h1>
+    <p>ตรวจสอบข่าวสาร บริการ และข้อมูลจากหน่วยงาน</p>
+  </div>
+
+  <section class="public-box">
+    <h2>📢 ข่าวประชาสัมพันธ์</h2>
+    <div id="publicNews">กำลังโหลดข้อมูล...</div>
+  </section>
+
+  <section class="public-box">
+    <h2>📋 ประเภทบริการ</h2>
+    <div class="public-item">📝 ยื่นคำร้องออนไลน์</div>
+    <div class="public-item">🔎 ติดตามคำร้อง</div>
+    <div class="public-item">📅 จองคิวบริการ</div>
+    <div class="public-item">☎️ ติดต่อหน่วยงาน</div>
+  </section>
+
+  <section class="public-box">
+    <h2>🔎 ตรวจสอบคำร้อง</h2>
+    <form id="publicTrackForm">
+      <input id="publicTrackId" placeholder="กรอกรหัสคำร้อง เช่น GOV12345678" required>
+      <button class="primary-btn">ตรวจสอบ</button>
+    </form>
+    <div id="publicTrackResult"></div>
+  </section>
+
+  <section class="public-box">
+    <h2>📅 ตรวจสอบการจองคิว</h2>
+    <form id="publicBookingForm">
+      <input id="publicBookingPhone" placeholder="กรอกเบอร์โทรศัพท์ที่ใช้จอง" required>
+      <button class="primary-btn">ตรวจสอบการจอง</button>
+    </form>
+    <div id="publicBookingResult"></div>
+  </section>
+
+  <section class="public-box">
+    <h2>👥 รายชื่อเจ้าหน้าที่</h2>
+    <div id="publicStaff">กำลังโหลดข้อมูล...</div>
+  </section>
+</main>
+
+<footer>© 2026 GOV SERVICE | บริการประชาชนออนไลน์</footer>
+
+<script>
+const getData = key => {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data) ? data : [];
+  } catch { return []; }
+};
+
+const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+
+function renderPublic() {
+  const news = getData("govNews");
+  document.getElementById("publicNews").innerHTML = news.length
+    ? news.map(n => `
+      <div class="public-item">
+        <h3>${safe(n.title)}</h3>
+        <small>${safe(n.category)} | ${safe(n.date)}</small>
+        <p>${safe(n.description)}</p>
+      </div>`).join("")
+    : "ยังไม่มีข่าวประชาสัมพันธ์";
+
+  const staff = getData("govStaff");
+  document.getElementById("publicStaff").innerHTML = staff.length
+    ? staff.map(s => `
+      <div class="public-item">
+        <b>${safe(s.name)}</b>
+        <p>${safe(s.position)}</p>
+        <small>${safe(s.phone)}</small>
+      </div>`).join("")
+    : "ยังไม่มีข้อมูลเจ้าหน้าที่";
+}
+
+document.getElementById("publicTrackForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const id = document.getElementById("publicTrackId").value.trim().toUpperCase();
+  const item = getData("govRequests").find(r=>String(r.id).toUpperCase()===id);
+  document.getElementById("publicTrackResult").innerHTML = item
+    ? `<div class="public-item"><b>รหัสคำร้อง:</b> ${safe(item.id)}<br><b>ประเภท:</b> ${safe(item.type)}<br><b>สถานะ:</b> <span class="public-status">${safe(item.status)}</span></div>`
+    : "<p>ไม่พบข้อมูลคำร้อง กรุณาตรวจสอบรหัสอีกครั้ง</p>";
+});
+
+document.getElementById("publicBookingForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const phone = document.getElementById("publicBookingPhone").value.trim();
+  const items = getData("govBookings").filter(b=>b.phone===phone);
+  document.getElementById("publicBookingResult").innerHTML = items.length
+    ? items.map(b=>`<div class="public-item"><b>วันที่:</b> ${safe(b.date)}<br><b>เวลา:</b> ${safe(b.time)}<br><b>สถานะ:</b> <span class="public-status">${safe(b.status)}</span></div>`).join("")
+    : "<p>ไม่พบรายการจองคิว</p>";
+});
+
+window.addEventListener("storage",renderPublic);
+renderPublic();
+</script>
+</body>
+</html>
