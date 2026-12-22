@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | ระบบแอดมิน</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="dashboard">
+<div class="admin-layout">
+  <aside class="sidebar">
+    <h2>🏛️ ระบบแอดมิน</h2>
+    <a class="active" href="dashboard.html">หน้าหลัก</a>
+    <a href="requests.html">จัดการคำร้อง</a>
+    <a href="bookings.html">จัดการการจอง</a>
+    <a href="news.html">จัดการข่าวสาร</a>
+    <a href="users.html">จัดการผู้ใช้งาน</a>
+    <a href="#" onclick="logoutAdmin()">ออกจากระบบ</a>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <h1>ภาพรวมระบบ</h1>
+        <p>ยินดีต้อนรับผู้ดูแลระบบ</p>
+      </div>
+      <button class="btn-gold" onclick="logoutAdmin()">ออกจากระบบ</button>
+    </div>
+
+    <section class="stats">
+      <div class="stat-card"><p>คำร้องทั้งหมด</p><h2 id="totalRequests">0</h2></div>
+      <div class="stat-card"><p>รอตรวจสอบ</p><h2 id="pendingRequests">0</h2></div>
+      <div class="stat-card"><p>อนุมัติแล้ว</p><h2 id="approvedRequests">0</h2></div>
+      <div class="stat-card"><p>รายการจอง</p><h2 id="totalBookings">0</h2></div>
+    </section>
+
+    <section class="panel">
+      <h2>คำร้องล่าสุด</h2>
+      <table>
+        <thead><tr><th>เลขที่</th><th>ชื่อผู้ยื่น</th><th>เรื่อง</th><th>สถานะ</th></tr></thead>
+        <tbody id="recentRequests"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>จำนวนข่าวประชาสัมพันธ์</h2>
+      <h2 id="totalNews">0</h2>
+    </section>
+  </main>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>
